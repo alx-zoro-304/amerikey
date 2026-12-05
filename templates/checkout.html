@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}
+      <a href="{{ lang_base }}cart.html">{{ t.cart.title }}</a>{{ m.icon('chevron') }}<span>{{ t.checkout.title }}</span>
+    </nav>
+    <span class="eyebrow eyebrow--light"><i></i>SECURE CHECKOUT</span>
+    <h1 class="page-title">{{ t.checkout.title }}</h1>
+    <p class="page-sub">{{ t.checkout.sub }}</p>
+    <ol class="checkout-steps">
+      <li class="is-active"><span>01</span>{{ t.checkout.step1 }}</li>
+      <li class="is-active"><span>02</span>{{ t.checkout.step2 }}</li>
+      <li class="is-active"><span>03</span>{{ t.checkout.step3 }}</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--paper checkout-section">
+  <div class="container" data-checkout-page>
+    <div class="checkout-layout">
+      <form class="checkout-form" id="checkoutForm" data-checkout-form novalidate>
+        <div class="form-error" data-checkout-error hidden>{{ m.icon('close') }}<span></span></div>
+
+        <section class="form-block">
+          <div class="form-block__head"><span>01</span><div><h2>{{ t.checkout.contact_title }}</h2><p>{{ t.checkout.contact_note }}</p></div></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="coName">{{ t.checkout.name }} <i>*</i></label>
+              <input id="coName" name="name" type="text" placeholder="{{ t.checkout.name_ph }}" autocomplete="name" required>
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+            <div class="field">
+              <label for="coPhone">{{ t.checkout.phone }} <i>*</i></label>
+              <input id="coPhone" name="phone" type="tel" placeholder="{{ t.checkout.phone_ph }}" autocomplete="tel" inputmode="tel" dir="ltr" required>
+              <span class="field-error" data-error-for="phone"></span>
+            </div>
+            <div class="field field--wide">
+              <label for="coEmail">{{ t.checkout.email }}</label>
+              <input id="coEmail" name="email" type="email" placeholder="{{ t.checkout.email_ph }}" autocomplete="email" dir="ltr">
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-block">
+          <div class="form-block__head"><span>02</span><div><h2>{{ t.checkout.device_title }}</h2><p>{{ t.checkout.device_note }}</p></div></div>
+          <div class="field">
+            <label for="coDevice">{{ t.checkout.device_label }} <i>*</i></label>
+            <textarea id="coDevice" name="device" rows="5" placeholder="{{ t.checkout.device_ph }}" required></textarea>
+            <span class="field-error" data-error-for="device"></span>
+          </div>
+        </section>
+
+        <section class="form-block">
+          <div class="form-block__head"><span>03</span><div><h2>{{ t.checkout.payment_title }}</h2><p>{{ t.checkout.payment_note }}</p></div></div>
+          <div class="pay-options" role="radiogroup" aria-label="{{ t.checkout.payment_title }}">
+            <label class="pay-option">
+              <input type="radio" name="payment" value="instapay">
+              <span class="pay-option__ui">
+                <span class="pay-option__icon">{{ m.icon('bolt') }}</span>
+                <span><strong>{{ t.checkout.payment_instapay }}</strong><small>{{ t.checkout.payment_instapay_desc }}</small></span>
+                <span class="pay-option__tick">{{ m.icon('check') }}</span>
+              </span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payment" value="vodafone">
+              <span class="pay-option__ui">
+                <span class="pay-option__icon">{{ m.icon('phone-device') }}</span>
+                <span><strong>{{ t.checkout.payment_vodafone }}</strong><small>{{ t.checkout.payment_vodafone_desc }}</small></span>
+                <span class="pay-option__tick">{{ m.icon('check') }}</span>
+              </span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payment" value="bank">
+              <span class="pay-option__ui">
+                <span class="pay-option__icon">{{ m.icon('shield') }}</span>
+                <span><strong>{{ t.checkout.payment_bank }}</strong><small>{{ t.checkout.payment_bank_desc }}</small></span>
+                <span class="pay-option__tick">{{ m.icon('check') }}</span>
+              </span>
+            </label>
+          </div>
+          <span class="field-error" data-error-for="payment"></span>
+
+          <div class="check-field">
+            <input type="checkbox" id="coOwnership" name="ownership" required>
+            <label for="coOwnership">{{ t.checkout.ownership }}</label>
+          </div>
+          <span class="field-error" data-error-for="ownership"></span>
+
+          <div class="check-field">
+            <input type="checkbox" id="coTerms" name="terms" required>
+            <label for="coTerms">{{ t.checkout.terms|replace('{terms}', lang_base ~ 'terms.html')|replace('{refund}', lang_base ~ 'refund.html')|safe }}</label>
+          </div>
+          <span class="field-error" data-error-for="terms"></span>
+        </section>
+
+        <button class="btn btn--gold btn--lg btn--wide checkout-submit" type="submit">{{ m.icon('shield') }}{{ t.checkout.submit }}{{ m.icon('arrow', 'icon--arrow') }}</button>
+        <p class="checkout-form__note">{{ m.icon('lock') }}{{ t.checkout.payment_note }}</p>
+      </form>
+
+      <aside class="checkout-summary">
+        <div class="checkout-summary__head">
+          <h2>{{ t.checkout.summary_title }}</h2>
+          <a href="{{ lang_base }}cart.html">{{ t.cart.title }}</a>
+        </div>
+        <div class="checkout-items" data-checkout-items></div>
+        <div class="checkout-summary__rows">
+          <div><span>{{ t.checkout.subtotal }}</span><strong data-checkout-subtotal>0 {{ t.currency }}</strong></div>
+          <div><span>{{ t.cart.delivery }}</span><strong class="is-free">{{ t.cart.free }}</strong></div>
+          <div class="checkout-summary__total"><span>{{ t.checkout.total }}</span><strong data-checkout-total>0 {{ t.currency }}</strong></div>
+        </div>
+        <p class="checkout-summary__secure">{{ m.icon('shield') }}{{ t.checkout.secure }}</p>
+        <div class="checkout-summary__meta">
+          <span>{{ m.icon('clock') }}{{ t.hours_short }}</span>
+          <span>{{ m.icon('globe') }}{{ t.online }}</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="checkout-empty" data-checkout-empty hidden>
+      <span>{{ m.icon('cart') }}</span>
+      <h2>{{ t.cart.empty_title }}</h2>
+      <p>{{ t.checkout.empty }}</p>
+      <a class="btn btn--dark" href="{{ lang_base }}shop.html">{{ t.checkout.empty_cta }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

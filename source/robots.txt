@@ -1,0 +1,11 @@
+
+
+User-agent: *
+Sitemap: https://amrikey1.odoo.com/sitemap.xml
+
+
+##############
+#   custom   #
+##############
+
+

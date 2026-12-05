@@ -1,0 +1,55 @@
+{% macro icon(name, cls='') -%}
+<svg class="icon {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro price(p, t) -%}
+<span class="price">{{ p.price|price }}<small>{{ t.currency }}</small></span>
+{%- endmacro %}
+
+{% macro product_card(p, cat, t, lang, lang_base, asset_base) -%}
+{% set badge_labels = {'hot': t.bestseller, 'new': t.new, 'popular': t.popular, 'pro': t.pro} %}
+{% set img_file = (p.image ~ '.svg') if p.image == '40' else (p.image ~ '.webp') %}
+{% set url = lang_base ~ 'product/' ~ p.slug ~ '.html' %}
+{% set search_blob = (p.name ~ ' ' ~ cat.name.ar ~ ' ' ~ cat.name.en ~ ' ' ~ cat.label.ar ~ ' ' ~ cat.label.en ~ ' ' ~ p.slug ~ ' ' ~ p.id)|lower %}
+<article class="p-card" data-product-card data-id="{{ p.id }}" data-category="{{ p.category }}" data-price="{{ p.price }}" data-rank="{{ p.rank }}" data-name="{{ p.name|lower }}" data-search="{{ search_blob }}">
+  <div class="p-card__visual">
+    <a class="p-card__media stage stage--{{ cat.stage }}" href="{{ url }}" aria-label="{{ p.name }}">
+      {% if p.badge %}<span class="p-card__badge badge badge--{{ p.badge }}">{{ badge_labels[p.badge] }}</span>{% endif %}
+      <img src="{{ asset_base }}assets/products/{{ img_file }}" alt="{{ p.name }} — {{ cat.label[lang] }}" loading="lazy" decoding="async" width="700" height="700">
+      <span class="p-card__shine" aria-hidden="true"></span>
+    </a>
+    <button class="p-card__add" type="button" data-add-to-cart="{{ p.id }}" aria-label="{{ t.product.add_to_cart }} — {{ p.name }}">
+      {{ icon('plus') }}
+    </button>
+  </div>
+  <div class="p-card__body">
+    <span class="p-card__cat">{{ cat.label[lang] }}</span>
+    <h3 class="p-card__title"><a href="{{ url }}">{{ p.name }}</a></h3>
+    <div class="p-card__meta">
+      {{ price(p, t) }}
+      <span class="p-card__time">{{ icon('clock') }}{{ ('تنزيل فوري' if lang == 'ar' else 'Instant') if p.category == 'tools' else t.hours_short }}</span>
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro social_links(brand, cls='') -%}
+<div class="socials {{ cls }}">
+  <a href="{{ brand.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{{ icon('instagram') }}</a>
+  <a href="{{ brand.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{{ icon('tiktok') }}</a>
+  <a href="{{ brand.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{{ icon('youtube') }}</a>
+</div>
+{%- endmacro %}
+
+{% macro section_head(eyebrow, title, sub, t, lang_base, link='', link_label='') -%}
+<div class="section-head">
+  <div class="section-head__copy">
+    <span class="eyebrow"><i></i>{{ eyebrow }}</span>
+    <h2 class="section-title">{{ title }}</h2>
+    {% if sub %}<p class="section-sub">{{ sub }}</p>{% endif %}
+  </div>
+  {% if link %}
+  <a class="link-arrow" href="{{ link }}">{{ link_label }}{{ icon('arrow') }}</a>
+  {% endif %}
+</div>
+{%- endmacro %}

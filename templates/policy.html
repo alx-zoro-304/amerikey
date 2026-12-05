@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ policy.title }}</span>
+    </nav>
+    <span class="eyebrow eyebrow--light"><i></i>LEGAL</span>
+    <h1 class="page-title">{{ policy.title }}</h1>
+    <p class="page-sub">{{ policy.intro }}</p>
+    <p class="policy-updated">{{ t.policy.updated }} · {{ policy.updated|datefmt(lang) }}</p>
+  </div>
+</section>
+
+<section class="section section--paper policy-section">
+  <div class="container policy-layout">
+    <aside class="policy-aside">
+      <h2>{{ t.policy.on_page }}</h2>
+      <nav>
+        {% for section in policy.sections %}
+        <a href="#sec-{{ loop.index }}">{{ section.h }}</a>
+        {% endfor %}
+      </nav>
+      <div class="policy-aside__card">
+        <span>{{ m.icon('chat') }}</span>
+        <h2>{{ t.policy.contact_title }}</h2>
+        <p>{{ t.policy.contact_sub }}</p>
+        <a class="btn btn--dark btn--sm" href="{{ lang_base }}contact.html">{{ t.policy.contact_cta }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+    </aside>
+    <article class="policy-body">
+      {% for section in policy.sections %}
+      <section id="sec-{{ loop.index }}">
+        <span class="policy-num">{{ '%02d'|format(loop.index) }}</span>
+        <h2>{{ section.h }}</h2>
+        <p>{{ section.p }}</p>
+      </section>
+      {% endfor %}
+      <div class="policy-contact">
+        <h2>{{ t.policy.contact_title }}</h2>
+        <p>{{ t.policy.contact_sub }}</p>
+        <div>
+          <a class="btn btn--whatsapp btn--sm" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.whatsapp_us }}</a>
+          <a class="btn btn--outline btn--sm" href="mailto:{{ brand.email }}">{{ m.icon('mail') }}{{ brand.email }}</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--shop">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ t.shop.title }}</span>
+    </nav>
+    <div class="page-hero__row">
+      <div>
+        <span class="eyebrow eyebrow--light"><i></i>AMRIEKY STORE</span>
+        <h1 class="page-title">{{ t.shop.title }}</h1>
+        <p class="page-sub">{{ t.shop.sub }}</p>
+      </div>
+      <div class="page-hero__stats">
+        <div><strong>{{ products|length }}</strong><span>{{ t.shop.results }}</span></div>
+        <div><strong>5</strong><span>{{ t.home.cats_eyebrow }}</span></div>
+        <div><strong>7</strong><span>{{ t.stats_guarantee }}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper shop-section" id="catalog">
+  <div class="container">
+    <div class="shop-toolbar" data-shop-toolbar>
+      <div class="shop-toolbar__search">
+        {{ m.icon('search') }}
+        <input type="search" id="shopSearch" placeholder="{{ t.shop.search_ph }}" aria-label="{{ t.shop.search_ph }}" data-shop-search autocomplete="off">
+        <button type="button" class="shop-toolbar__clear-search" data-shop-search-clear aria-label="{{ t.close }}">{{ m.icon('close') }}</button>
+      </div>
+      <div class="shop-toolbar__sort">
+        <label for="shopSort">{{ t.shop.sort_label }}</label>
+        <div class="select-wrap select-wrap--sm">
+          <select id="shopSort" class="select" data-shop-sort>
+            <option value="featured">{{ t.shop.sort_featured }}</option>
+            <option value="price-asc">{{ t.shop.sort_price_asc }}</option>
+            <option value="price-desc">{{ t.shop.sort_price_desc }}</option>
+            <option value="name">{{ t.shop.sort_name }}</option>
+          </select>
+          {{ m.icon('chevron') }}
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-chips" role="group" aria-label="{{ t.shop.filter_all }}" data-shop-chips>
+      <button class="chip is-active" type="button" data-shop-filter="all">{{ t.shop.filter_all }} <span>{{ products|length }}</span></button>
+      {% for cat in categories %}
+      <button class="chip" type="button" data-shop-filter="{{ cat.key }}">{{ cat.name[lang] }} <span>{{ cat._count }}</span></button>
+      {% endfor %}
+    </div>
+
+    <div class="shop-meta">
+      <p data-shop-count>{{ products|length }} {{ t.shop.results }}</p>
+      <button class="shop-meta__clear" type="button" data-shop-clear hidden>{{ t.shop.clear }}</button>
+    </div>
+
+    <div class="product-grid product-grid--shop" data-shop-grid>
+      {% for p in products %}
+      {{ m.product_card(p, category_index[p.category], t, lang, lang_base, base) }}
+      {% endfor %}
+    </div>
+
+    <div class="shop-empty" data-shop-empty hidden>
+      <span class="shop-empty__icon">{{ m.icon('search') }}</span>
+      <h2>{{ t.shop.no_results }}</h2>
+      <p>{{ t.shop.no_results_sub }}</p>
+      <button class="btn btn--dark" type="button" data-shop-clear>{{ t.shop.clear }}</button>
+    </div>
+
+    <div class="shop-note">{{ m.icon('shield') }}<span>{{ t.shop.note }}</span></div>
+
+    <aside class="help-banner">
+      <div>
+        <span class="eyebrow"><i></i>NEED A HAND?</span>
+        <h2>{{ t.shop.help_title }}</h2>
+        <p>{{ t.shop.help_sub }}</p>
+      </div>
+      <a class="btn btn--whatsapp" href="https://wa.me/{{ brand.whatsapp }}?text={{ t.shop.help_title|urlencode }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.shop.help_cta }}</a>
+    </aside>
+  </div>
+</section>
+
+{% endblock %}

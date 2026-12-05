@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero__fx" aria-hidden="true">
+    <span class="hero__orb"></span>
+    <span class="hero__grid"></span>
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="eyebrow eyebrow--light"><i></i>{{ t.home.hero_eyebrow }}</span>
+      <h1 class="hero__title">{{ t.home.hero_title|safe }}</h1>
+      <p class="hero__sub">{{ t.home.hero_sub }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--gold" href="{{ lang_base }}shop.html">{{ t.home.hero_cta1 }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+        <a class="btn btn--ghost" href="{{ lang_base }}how-it-works.html">{{ m.icon('play') }}{{ t.home.hero_cta2 }}</a>
+      </div>
+      <p class="hero__note">{{ m.icon('shield') }}{{ t.home.hero_note }}</p>
+      <div class="hero__proof">
+        <div class="hero__proof-social">
+          {{ m.social_links(brand, 'socials--hero') }}
+        </div>
+        <div class="hero__proof-text">
+          <strong>{{ brand.followers }}</strong>
+          <span>{{ t.stats_followers }} · {{ brand.likes }} {{ t.stats_likes }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__frame">
+        <img src="{{ base }}assets/brand/hero.jpg" alt="{{ t.home.hero_image_alt }}" width="1800" height="1800" fetchpriority="high">
+        <span class="hero__frame-glare" aria-hidden="true"></span>
+      </div>
+      <span class="hero__chip hero__chip--time">{{ m.icon('bolt') }}{{ t.home.hero_chip }}</span>
+      <span class="hero__chip hero__chip--online">{{ m.icon('globe') }}{{ t.home.hero_chip2 }}</span>
+
+      <div class="finder" data-finder>
+        <div class="finder__head">
+          <span class="finder__eyebrow"><i class="dot"></i>{{ t.finder_title }}</span>
+          <span class="finder__badge">{{ t.guarantee_short }}</span>
+        </div>
+        <p class="finder__sub">{{ t.finder_sub }}</p>
+        <div class="finder__tabs" role="tablist" aria-label="{{ t.finder_title }}">
+          {% for cat in categories %}
+          <button class="finder__tab{{ ' is-active' if loop.first }}" type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-finder-tab="{{ cat.key }}">{{ cat.name[lang] }}</button>
+          {% endfor %}
+        </div>
+        {% for cat in categories %}
+        <div class="finder__panel" data-finder-panel="{{ cat.key }}" {% if not loop.first %}hidden{% endif %}>
+          <label class="sr-only" for="finder-select-{{ cat.key }}">{{ t.finder_model }}</label>
+          <div class="select-wrap">
+            <select id="finder-select-{{ cat.key }}" class="select" data-finder-select="{{ cat.key }}">
+              {% for p in products if p.category == cat.key %}
+              <option value="{{ p.id }}" data-price="{{ p.price }}" data-url="{{ lang_base }}product/{{ p.slug }}.html" data-name="{{ p.name }}">{{ p.name }} — {{ p.price|price }} {{ t.currency }}</option>
+              {% endfor %}
+            </select>
+            {{ m.icon('chevron') }}
+          </div>
+        </div>
+        {% endfor %}
+        <div class="finder__bottom">
+          <div class="finder__price">
+            <span>{{ t.starting_from }}</span>
+            <strong data-finder-price>{{ products[0].price|price }}<small>{{ t.currency }}</small></strong>
+          </div>
+          <a class="finder__link" data-finder-link href="{{ lang_base }}product/{{ products[0].slug }}.html" aria-label="{{ t.details }}">{{ m.icon('arrow-up') }}</a>
+        </div>
+        <button class="btn btn--gold btn--wide finder__add" type="button" data-finder-add>{{ m.icon('cart') }}{{ t.finder_add }}</button>
+        <p class="finder__note">{{ t.finder_note }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><strong>{{ brand.followers }}</strong><span>{{ t.stats_followers }}</span></div>
+      <div class="stat"><strong>{{ brand.likes }}</strong><span>{{ t.stats_likes }}</span></div>
+      <div class="stat"><strong>1–72<span>h</span></strong><span>{{ t.stats_time }}</span></div>
+      <div class="stat"><strong>7<span>{{ 'd' if lang == 'en' else ' أيام' }}</span></strong><span>{{ t.stats_guarantee }}</span></div>
+      <div class="stat"><strong>24/7</strong><span>{{ t.stats_support }}</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {% for i in range(2) %}
+    <div class="ticker__group">
+      <span>iPhone 17 Pro Max</span><i></i><span>iPad Pro</span><i></i><span>Apple Watch Ultra</span><i></i><span>AT&amp;T</span><i></i><span>T-Mobile</span><i></i><span>Verizon</span><i></i><span>iRemoval Pro</span><i></i><span>ICLOUD OFF</span><i></i>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="section section--ink categories-section" id="categories">
+  <div class="container">
+    {{ m.section_head(t.home.cats_eyebrow, t.home.cats_title, t.home.cats_sub, t, lang_base) }}
+    <div class="cat-grid">
+      {% for cat in categories %}
+      <a class="cat-card cat-card--{{ cat.key }}{% if loop.index == 1 %} cat-card--wide{% endif %}" href="{{ lang_base }}shop.html?cat={{ cat.key }}#catalog">
+        <img src="{{ base }}assets/products/{{ cat.image_file }}" alt="{{ cat.name[lang] }}" loading="lazy" decoding="async" width="700" height="700">
+        <span class="cat-card__shade" aria-hidden="true"></span>
+        <span class="cat-card__top">
+          <span class="cat-card__icon">{{ m.icon(cat.icon) }}</span>
+          <span class="cat-card__label">{{ cat.label[lang] }}</span>
+        </span>
+        <span class="cat-card__body">
+          <span class="cat-card__title-row"><strong>{{ cat.name[lang] }}</strong>{{ m.icon('arrow-up') }}</span>
+          <span class="cat-card__desc">{{ cat.desc[lang] }}</span>
+          <span class="cat-card__meta">
+            <span>{{ cat._count }} {{ t.home.cat_services }}</span>
+            <span>{{ t.from }} {{ cat._min|price }} {{ t.currency }}</span>
+          </span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper featured-section">
+  <div class="container">
+    {{ m.section_head(t.home.featured_eyebrow, t.home.featured_title, t.home.featured_sub, t, lang_base, lang_base ~ 'shop.html', t.view_all) }}
+    <div class="product-grid product-grid--featured">
+      {% for p in featured %}
+      {{ m.product_card(p, category_index[p.category], t, lang, lang_base, base) }}
+      {% endfor %}
+    </div>
+    <div class="featured__foot">
+      <a class="btn btn--dark" href="{{ lang_base }}shop.html">{{ t.view_all }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink how-section">
+  <div class="container">
+    <div class="how-layout">
+      <div class="how-intro">
+        <span class="eyebrow eyebrow--light"><i></i>{{ t.home.how_eyebrow }}</span>
+        <h2 class="section-title">{{ t.home.how_title }}</h2>
+        <p class="section-sub">{{ t.home.how_sub }}</p>
+        <a class="btn btn--gold" href="{{ lang_base }}how-it-works.html">{{ t.nav_how }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+        <div class="how-note">{{ m.icon('lock') }}<span>{{ t.product.ownership_note }}</span></div>
+      </div>
+      <ol class="steps">
+        {% for step in t.home.how_steps %}
+        <li class="step">
+          <span class="step__n">{{ step.n }}</span>
+          <div><h3>{{ step.t }}</h3><p>{{ step.d }}</p></div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="how-media">
+      <img src="{{ base }}assets/brand/hero.jpg" alt="" loading="lazy" width="1800" height="1800" aria-hidden="true">
+      <div class="how-media__copy">
+        <span class="eyebrow eyebrow--light"><i></i>{{ t.finder_title }}</span>
+        <strong>{{ t.from }} {{ category_index['iphone']._min|price }} {{ t.currency }}</strong>
+        <a class="link-arrow" href="{{ lang_base }}shop.html?cat=iphone">{{ t.nav_shop }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper why-section">
+  <div class="container">
+    {{ m.section_head(t.home.why_eyebrow, t.home.why_title, t.home.why_sub, t, lang_base) }}
+    <div class="bento">
+      {% for card in t.home.why_cards %}
+      <article class="bento-card{{ ' bento-card--feature' if loop.first }}{{ ' bento-card--stat' if not loop.first }}">
+        <span class="bento-card__icon">{{ m.icon(card.icon) }}</span>
+        {% if not loop.first %}<span class="bento-card__big">{{ card.big }}</span><span class="bento-card__small">{{ card.small }}</span>{% endif %}
+        <h3>{{ card.t }}</h3>
+        <p>{{ card.d }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section social-section">
+  <div class="container social-layout">
+    <div class="social-copy">
+      <span class="eyebrow eyebrow--light"><i></i>{{ t.home.social_eyebrow }}</span>
+      <h2>{{ t.home.social_title }}</h2>
+      <p>{{ t.home.social_sub }}</p>
+      <span class="social-note">{{ t.home.social_note }}</span>
+    </div>
+    <div class="social-panel">
+      <div class="social-metrics">
+        <div><strong>{{ brand.followers }}</strong><span>{{ t.stats_followers }}</span></div>
+        <div><strong>{{ brand.likes }}</strong><span>{{ t.stats_likes }}</span></div>
+      </div>
+      <div class="social-platforms">
+        <a href="{{ brand.tiktok }}" target="_blank" rel="noopener"><span class="social-platforms__icon">{{ m.icon('tiktok') }}</span><span><strong>TikTok</strong><small>@amrkey1</small></span>{{ m.icon('arrow-up') }}</a>
+        <a href="{{ brand.instagram }}" target="_blank" rel="noopener"><span class="social-platforms__icon">{{ m.icon('instagram') }}</span><span><strong>Instagram</strong><small>@amrikey.icloud</small></span>{{ m.icon('arrow-up') }}</a>
+        <a href="{{ brand.youtube }}" target="_blank" rel="noopener"><span class="social-platforms__icon">{{ m.icon('youtube') }}</span><span><strong>YouTube</strong><small>@amrikeyiCloud</small></span>{{ m.icon('arrow-up') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink guides-section">
+  <div class="container">
+    {{ m.section_head(t.home.guides_eyebrow, t.home.guides_title, '', t, lang_base, lang_base ~ 'blog.html', t.view_all) }}
+    <div class="guides-grid">
+      {% for post in posts %}
+      <a class="guide-card" href="{{ lang_base }}guides/{{ post.slug }}.html">
+        <span class="guide-card__media stage stage--cool">
+          <img src="{{ base }}assets/products/{{ post.image_file }}" alt="" loading="lazy" width="700" height="700">
+        </span>
+        <span class="guide-card__body">
+          <span class="guide-card__meta">{{ post.category[lang] }} · {{ post.read }} {{ t.blog.min }}</span>
+          <h3>{{ post.title[lang] }}</h3>
+          <span class="link-arrow">{{ t.blog.read }}{{ m.icon('arrow', 'icon--arrow') }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper faq-section">
+  <div class="container faq-layout">
+    <div class="faq-intro">
+      <span class="eyebrow"><i></i>{{ t.home.faq_eyebrow }}</span>
+      <h2 class="section-title">{{ t.home.faq_title }}</h2>
+      <p class="section-sub">{{ t.home.faq_sub }}</p>
+      <a class="link-arrow" href="{{ lang_base }}faq.html">{{ t.home.faq_more }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      <div class="faq-help">
+        <span>{{ m.icon('chat') }}</span>
+        <p>{{ t.faq.more_sub }}</p>
+        <a class="btn btn--dark btn--sm" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ t.faq.more_cta }}{{ m.icon('whatsapp') }}</a>
+      </div>
+    </div>
+    <div class="faq-list">
+      {% for item in faq_home %}
+      <details class="faq-item">
+        <summary><span>{{ item.q[lang] }}</span><i>{{ m.icon('plus') }}</i></summary>
+        <div class="faq-item__body"><p>{{ item.a[lang] }}</p></div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-panel">
+      <img class="cta-panel__bg" src="{{ base }}assets/brand/hero.jpg" alt="" loading="lazy" width="1800" height="1800" aria-hidden="true">
+      <div class="cta-panel__shade" aria-hidden="true"></div>
+      <div class="cta-panel__copy">
+        <span class="eyebrow eyebrow--light"><i></i>AMRIEKY · ICLOUD OFF</span>
+        <h2>{{ t.home.cta_title }}</h2>
+        <p>{{ t.home.cta_sub }}</p>
+        <div class="cta-panel__actions">
+          <a class="btn btn--gold" href="{{ lang_base }}shop.html">{{ t.home.cta_primary }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+          <a class="btn btn--whatsapp" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.home.cta_secondary }}</a>
+        </div>
+        <div class="cta-panel__meta">
+          <span>{{ m.icon('clock') }}{{ t.hours_short }}</span>
+          <span>{{ m.icon('shield') }}{{ t.guarantee_short }}</span>
+          <span>{{ m.icon('globe') }}{{ t.online }}</span>
+        </div>
+      </div>
+      <div class="cta-panel__badge">{{ m.icon('spark') }}<span>{{ t.stats_followers }}<br><strong>{{ brand.followers }}</strong></span></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

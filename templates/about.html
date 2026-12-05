@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--about">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ t.nav_about }}</span>
+    </nav>
+    <div class="about-hero">
+      <div class="about-hero__copy">
+        <span class="eyebrow eyebrow--light"><i></i>{{ t.about.eyebrow }}</span>
+        <h1 class="page-title">{{ t.about.title }}</h1>
+        <p class="page-sub">{{ t.about.sub }}</p>
+        <div class="about-hero__actions">
+          <a class="btn btn--gold" href="{{ lang_base }}shop.html">{{ t.home.cta_primary }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+          <a class="btn btn--ghost" href="{{ lang_base }}contact.html">{{ t.contact_us }}{{ m.icon('chat') }}</a>
+        </div>
+      </div>
+      <div class="about-hero__media">
+        <img src="{{ base }}assets/brand/hero.jpg" alt="" width="1800" height="1800">
+        <div class="about-hero__stat"><strong>{{ brand.followers }}</strong><span>{{ t.stats_followers }}</span></div>
+        <div class="about-hero__stat about-hero__stat--alt"><strong>24/7</strong><span>{{ t.stats_support }}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper about-story">
+  <div class="container about-story__grid">
+    <div class="about-story__copy">
+      <span class="eyebrow"><i></i>OUR STORY</span>
+      <h2 class="section-title">{{ t.about.story_title }}</h2>
+      <p>{{ t.about.story }}</p>
+      <div class="about-story__stats">
+        <div><strong>{{ brand.followers }}</strong><span>{{ t.stats_followers }}</span></div>
+        <div><strong>{{ brand.likes }}</strong><span>{{ t.stats_likes }}</span></div>
+        <div><strong>1–72h</strong><span>{{ t.stats_time }}</span></div>
+      </div>
+      {{ m.social_links(brand, 'socials--about') }}
+    </div>
+    <div class="about-story__media">
+      <div class="about-story__img stage stage--cool"><img src="{{ base }}assets/products/16-detail.webp" alt="iPhone 15" loading="lazy" width="1400" height="1400"></div>
+      <div class="about-story__img about-story__img--small stage stage--dark"><img src="{{ base }}assets/products/34.webp" alt="AT&amp;T network unlock" loading="lazy" width="700" height="700"></div>
+      <div class="about-story__badge">{{ m.icon('shield') }}<span>{{ t.guarantee_short }}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink values-section">
+  <div class="container">
+    {{ m.section_head(t.about.eyebrow, t.about.values_title, '', t, lang_base) }}
+    <div class="values-grid">
+      {% for value in t.about['values'] %}
+      <article class="value-card">
+        <span class="value-card__icon">{{ m.icon(value.icon) }}</span>
+        <h3>{{ value.t }}</h3>
+        <p>{{ value.d }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <blockquote class="about-quote">
+      <span>{{ m.icon('quote') }}</span>
+      <p>{{ t.about.quote }}</p>
+      <footer>{{ t.about.quote_by }}</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="section cta-section cta-section--tight">
+  <div class="container">
+    <div class="cta-panel cta-panel--simple">
+      <div class="cta-panel__copy">
+        <span class="eyebrow eyebrow--light"><i></i>AMRIEKY · ICLOUD OFF</span>
+        <h2>{{ t.home.cta_title }}</h2>
+        <p>{{ t.home.cta_sub }}</p>
+        <div class="cta-panel__actions">
+          <a class="btn btn--gold" href="{{ lang_base }}shop.html">{{ t.about.cta }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+          <a class="btn btn--whatsapp" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.whatsapp_us }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

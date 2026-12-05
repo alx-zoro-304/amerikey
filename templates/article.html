@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}
+<script type="application/ld+json">{{ article_jsonld|safe }}</script>
+{% endblock %}
+{% block content %}
+
+<section class="article-hero">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}
+      <a href="{{ lang_base }}blog.html">{{ t.blog.title }}</a>{{ m.icon('chevron') }}<span>{{ post.category[lang] }}</span>
+    </nav>
+    <div class="article-hero__inner">
+      <div>
+        <span class="post-meta post-meta--light">{{ post.category[lang] }} · {{ post.read }} {{ t.blog.min }} · {{ post.date|datefmt(lang) }}</span>
+        <h1>{{ post.title[lang] }}</h1>
+        <p>{{ post.excerpt[lang] }}</p>
+      </div>
+      <span class="article-hero__media stage stage--cool"><img src="{{ base }}assets/products/{{ post.image_file }}" alt="" width="700" height="700"></span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper article-section">
+  <div class="container article-layout">
+    <article class="prose">
+      {{ post.body[lang]|safe }}
+      <div class="prose__cta">
+        <span class="prose__cta-icon">{{ m.icon('whatsapp') }}</span>
+        <div><h2>{{ t.blog.cta_title }}</h2><p>{{ t.blog.cta_sub }}</p></div>
+        <a class="btn btn--whatsapp" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ t.blog.cta }}{{ m.icon('whatsapp') }}</a>
+      </div>
+    </article>
+    <aside class="article-aside">
+      <a class="article-back" href="{{ lang_base }}blog.html">{{ m.icon('arrow', 'icon--arrow') }}{{ t.blog.back }}</a>
+      <div class="article-aside__card">
+        <span class="article-aside__icon">{{ m.icon('spark') }}</span>
+        <h2>{{ t.home.finder_title }}</h2>
+        <p>{{ t.finder_sub }}</p>
+        <a class="btn btn--gold btn--sm" href="{{ lang_base }}shop.html">{{ t.nav_shop }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+      <div class="article-aside__meta">
+        <span>AMRIEKY · ICLOUD OFF</span>
+        <span>{{ t.made_in }}</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="section section--ink article-related">
+  <div class="container">
+    {{ m.section_head(t.blog.related, t.blog.title, '', t, lang_base, lang_base ~ 'blog.html', t.view_all) }}
+    <div class="posts-grid posts-grid--dark">
+      {% for item in related %}
+      <a class="post-card" href="{{ lang_base }}guides/{{ item.slug }}.html">
+        <span class="post-meta">{{ item.category[lang] }} · {{ item.read }} {{ t.blog.min }}</span>
+        <h3>{{ item.title[lang] }}</h3>
+        <p>{{ item.excerpt[lang] }}</p>
+        <span class="link-arrow">{{ t.blog.read }}{{ m.icon('arrow', 'icon--arrow') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

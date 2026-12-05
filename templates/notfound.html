@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+<section class="notfound">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container notfound__inner">
+    <span class="notfound__code">404</span>
+    <h1>{{ t.notfound.title }}</h1>
+    <p>{{ t.notfound.sub }}</p>
+    <div class="notfound__actions">
+      <a class="btn btn--gold" href="{{ lang_base }}index.html">{{ t.notfound.home }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      <a class="btn btn--ghost" href="{{ lang_base }}shop.html">{{ t.notfound.shop }}{{ m.icon('cart') }}</a>
+    </div>
+    <a class="notfound__wa" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.whatsapp_us }}</a>
+  </div>
+</section>
+{% endblock %}

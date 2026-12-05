@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ t.blog.title }}</span>
+    </nav>
+    <span class="eyebrow eyebrow--light"><i></i>KNOWLEDGE BASE</span>
+    <h1 class="page-title">{{ t.blog.title }}</h1>
+    <p class="page-sub">{{ t.blog.sub }}</p>
+  </div>
+</section>
+
+<section class="section section--paper blog-section">
+  <div class="container">
+    {% set lead = posts[0] %}
+    <a class="post-lead" href="{{ lang_base }}guides/{{ lead.slug }}.html">
+      <span class="post-lead__media stage stage--cool"><img src="{{ base }}assets/products/{{ lead.image_file }}" alt="" width="700" height="700"></span>
+      <span class="post-lead__body">
+        <span class="post-meta">{{ lead.category[lang] }} · {{ lead.read }} {{ t.blog.min }} · {{ lead.date|datefmt(lang) }}</span>
+        <h2>{{ lead.title[lang] }}</h2>
+        <p>{{ lead.excerpt[lang] }}</p>
+        <span class="link-arrow">{{ t.blog.read }}{{ m.icon('arrow', 'icon--arrow') }}</span>
+      </span>
+    </a>
+
+    <div class="posts-grid">
+      {% for post in posts[1:] %}
+      <a class="post-card" href="{{ lang_base }}guides/{{ post.slug }}.html">
+        <span class="post-card__media stage stage--cool"><img src="{{ base }}assets/products/{{ post.image_file }}" alt="" loading="lazy" width="700" height="700"></span>
+        <span class="post-meta">{{ post.category[lang] }} · {{ post.read }} {{ t.blog.min }}</span>
+        <h3>{{ post.title[lang] }}</h3>
+        <p>{{ post.excerpt[lang] }}</p>
+        <span class="link-arrow">{{ t.blog.read }}{{ m.icon('arrow', 'icon--arrow') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <aside class="help-banner help-banner--dark">
+      <div>
+        <span class="eyebrow eyebrow--light"><i></i>WHATSAPP</span>
+        <h2>{{ t.blog.cta_title }}</h2>
+        <p>{{ t.blog.cta_sub }}</p>
+      </div>
+      <a class="btn btn--whatsapp" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.blog.cta }}</a>
+    </aside>
+  </div>
+</section>
+
+{% endblock %}

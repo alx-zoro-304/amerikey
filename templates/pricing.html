@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ t.nav_pricing }}</span>
+    </nav>
+    <span class="eyebrow eyebrow--light"><i></i>TRANSPARENT PRICING</span>
+    <h1 class="page-title">{{ t.pricing.title }}</h1>
+    <p class="page-sub">{{ t.pricing.sub }}</p>
+    <div class="pricing-nav">
+      {% for cat in categories %}
+      <a href="#price-{{ cat.key }}">{{ cat.name[lang] }} <span>{{ cat._count }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper pricing-section">
+  <div class="container">
+    <div class="pricing-note">{{ m.icon('shield') }}<span>{{ t.pricing.note }}</span></div>
+    {% for group in pricing_groups %}
+    <section class="price-group" id="price-{{ group.cat.key }}">
+      <div class="price-group__head">
+        <div>
+          <span class="price-group__icon">{{ m.icon(group.cat.icon) }}</span>
+          <div><h2>{{ group.cat.name[lang] }}</h2><p>{{ group.cat.desc[lang] }}</p></div>
+        </div>
+        <a class="link-arrow" href="{{ lang_base }}shop.html?cat={{ group.cat.key }}">{{ t.view_all }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+      <div class="price-table">
+        <div class="price-row price-row--head">
+          <span>{{ t.pricing.table_service }}</span>
+          <span>{{ t.pricing.table_price }}</span>
+          <span>{{ t.pricing.table_action }}</span>
+        </div>
+        {% for p in group.products %}
+        <a class="price-row" href="{{ lang_base }}product/{{ p.slug }}.html">
+          <span class="price-name"><strong>{{ p.name }}</strong><small>{{ group.cat.label[lang] }}</small></span>
+          <span class="price-value">{{ p.price|price }} <small>{{ t.currency }}</small></span>
+          <span class="price-action">{{ t.details }}{{ m.icon('arrow', 'icon--arrow') }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <aside class="help-banner help-banner--dark">
+      <div>
+        <span class="eyebrow eyebrow--light"><i></i>NEED A HAND?</span>
+        <h2>{{ t.pricing.help_title }}</h2>
+        <p>{{ t.pricing.help_sub }}</p>
+      </div>
+      <a class="btn btn--whatsapp" href="https://wa.me/{{ brand.whatsapp }}?text={{ t.pricing.help_title|urlencode }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.pricing.help_cta }}</a>
+    </aside>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ t.nav_how }}</span>
+    </nav>
+    <span class="eyebrow eyebrow--light"><i></i>THE PROCESS</span>
+    <h1 class="page-title">{{ t.how.title }}</h1>
+    <p class="page-sub">{{ t.how.sub }}</p>
+  </div>
+</section>
+
+<section class="section section--paper how-page">
+  <div class="container">
+    <div class="how-page__grid">
+      <div class="how-page__intro">
+        <span class="eyebrow"><i></i>01 — 04</span>
+        <h2 class="section-title">{{ t.how.steps_title }}</h2>
+        <p>{{ t.product.ownership_note }}</p>
+        <a class="btn btn--dark" href="{{ lang_base }}shop.html">{{ t.how.cta }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+      <ol class="timeline">
+        {% for step in t.how.steps %}
+        <li class="timeline__item">
+          <span class="timeline__n">{{ step.n }}</span>
+          <div>
+            <h3>{{ step.t }}</h3>
+            <p>{{ step.d }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink how-info">
+  <div class="container">
+    <div class="info-columns">
+      <div class="info-card">
+        <span class="info-card__icon">{{ m.icon('check') }}</span>
+        <h2>{{ t.how.req_title }}</h2>
+        <ul class="check-list">
+          {% for item in t.how.req_list %}<li>{{ m.icon('check') }}{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="info-card">
+        <span class="info-card__icon">{{ m.icon('clock') }}</span>
+        <h2>{{ t.how.time_title }}</h2>
+        <ul class="check-list">
+          {% for item in t.how.time_list %}<li>{{ m.icon('check') }}{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="info-card info-card--gold">
+        <span class="info-card__icon">{{ m.icon('shield') }}</span>
+        <h2>{{ t.how.guarantee_title }}</h2>
+        <p>{{ t.how.guarantee_text }}</p>
+        <a class="link-arrow" href="{{ lang_base }}refund.html">{{ t.how.guarantee_cta }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper how-faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-intro">
+        <span class="eyebrow"><i></i>{{ t.faq.title }}</span>
+        <h2 class="section-title">{{ t.home.faq_title }}</h2>
+        <p class="section-sub">{{ t.faq.sub }}</p>
+        <a class="link-arrow" href="{{ lang_base }}faq.html">{{ t.home.faq_more }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+      <div class="faq-list">
+        {% for item in faq_home %}
+        <details class="faq-item">
+          <summary><span>{{ item.q[lang] }}</span><i>{{ m.icon('plus') }}</i></summary>
+          <div class="faq-item__body"><p>{{ item.a[lang] }}</p></div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section cta-section--tight">
+  <div class="container">
+    <div class="cta-panel cta-panel--simple">
+      <div class="cta-panel__copy">
+        <span class="eyebrow eyebrow--light"><i></i>READY?</span>
+        <h2>{{ t.home.cta_title }}</h2>
+        <p>{{ t.home.cta_sub }}</p>
+        <div class="cta-panel__actions">
+          <a class="btn btn--gold" href="{{ lang_base }}shop.html">{{ t.how.cta }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+          <a class="btn btn--whatsapp" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.whatsapp_us }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block head %}
+<script type="application/ld+json">{{ faq_jsonld|safe }}</script>
+{% endblock %}
+{% block content %}
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ t.nav_faq }}</span>
+    </nav>
+    <span class="eyebrow eyebrow--light"><i></i>GOOD TO KNOW</span>
+    <h1 class="page-title">{{ t.faq.title }}</h1>
+    <p class="page-sub">{{ t.faq.sub }}</p>
+  </div>
+</section>
+
+<section class="section section--paper faq-page-section">
+  <div class="container faq-page">
+    <aside class="faq-page__aside">
+      <div class="faq-page__card">
+        <span class="faq-page__icon">{{ m.icon('chat') }}</span>
+        <h2>{{ t.faq.more }}</h2>
+        <p>{{ t.faq.more_sub }}</p>
+        <a class="btn btn--whatsapp btn--wide" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.faq.more_cta }}</a>
+      </div>
+      <div class="faq-page__links">
+        <a href="{{ lang_base }}how-it-works.html">{{ t.nav_how }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+        <a href="{{ lang_base }}refund.html">{{ t.footer_refund }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+        <a href="{{ lang_base }}contact.html">{{ t.nav_contact }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+    </aside>
+    <div class="faq-page__list">
+      {% for item in faq %}
+      <details class="faq-item"{% if loop.first %} open{% endif %}>
+        <summary><span>{{ item.q[lang] }}</span><i>{{ m.icon('plus') }}</i></summary>
+        <div class="faq-item__body"><p>{{ item.a[lang] }}</p></div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

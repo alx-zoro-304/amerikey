@@ -1,0 +1,21 @@
+{
+  "name": "AMRIEKY — iCloud OFF",
+  "short_name": "AMRIEKY",
+  "description": "iCloud and carrier unlock for Apple devices.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08090B",
+  "theme_color": "#08090B",
+  "icons": [
+    {
+      "src": "./assets/brand/favicon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/brand/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

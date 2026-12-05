@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ t.cart.title }}</span>
+    </nav>
+    <span class="eyebrow eyebrow--light"><i></i>YOUR ORDER</span>
+    <h1 class="page-title">{{ t.cart.title }}</h1>
+    <p class="page-sub">{{ t.cart.sub }}</p>
+  </div>
+</section>
+
+<section class="section section--paper cart-section">
+  <div class="container" data-cart-page>
+    <div class="cart-layout">
+      <div class="cart-main">
+        <div class="cart-main__head">
+          <h2>{{ t.cart.item }}</h2>
+          <span data-cart-items-count></span>
+        </div>
+        <div class="cart-items" data-cart-items></div>
+
+        <div class="cart-empty" data-cart-empty hidden>
+          <span class="cart-empty__icon">{{ m.icon('cart') }}</span>
+          <h2>{{ t.cart.empty_title }}</h2>
+          <p>{{ t.cart.empty_sub }}</p>
+          <a class="btn btn--dark" href="{{ lang_base }}shop.html">{{ t.cart.empty_cta }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+        </div>
+
+        <a class="cart-continue" href="{{ lang_base }}shop.html">{{ m.icon('arrow', 'icon--arrow') }}{{ t.cart.continue }}</a>
+      </div>
+
+      <aside class="cart-summary" data-cart-summary>
+        <h2>{{ t.cart.summary }}</h2>
+        <div class="cart-summary__rows">
+          <div><span>{{ t.cart.subtotal }}</span><strong data-cart-subtotal>0 {{ t.currency }}</strong></div>
+          <div><span>{{ t.cart.delivery }}</span><strong class="is-free">{{ t.cart.free }}</strong></div>
+          <div class="cart-summary__total"><span>{{ t.cart.total }}</span><strong data-cart-total>0 {{ t.currency }}</strong></div>
+        </div>
+        <a class="btn btn--gold btn--wide" href="{{ lang_base }}checkout.html" data-cart-checkout>{{ t.cart.checkout }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+        <p class="cart-summary__secure">{{ m.icon('shield') }}{{ t.cart.secure }}</p>
+        <p class="cart-summary__note">{{ t.cart.note }}</p>
+      </aside>
+    </div>
+
+    <div class="cart-cross">
+      <div class="cart-cross__head">
+        <div><span class="eyebrow"><i></i>{{ t.cart.cross_sell }}</span><h2>{{ t.cart.cross_sell_sub }}</h2></div>
+        <a class="link-arrow" href="{{ lang_base }}shop.html">{{ t.view_all }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+      <div class="product-grid product-grid--cross">
+        {% for p in cross_sell %}
+        {{ m.product_card(p, category_index[p.category], t, lang, lang_base, base) }}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

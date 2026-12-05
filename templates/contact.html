@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="page-hero page-hero--compact">
+  <div class="page-hero__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}<span>{{ t.nav_contact }}</span>
+    </nav>
+    <span class="eyebrow eyebrow--light"><i></i>GET IN TOUCH</span>
+    <h1 class="page-title">{{ t.contact.title }}</h1>
+    <p class="page-sub">{{ t.contact.sub }}</p>
+  </div>
+</section>
+
+<section class="section section--paper contact-section">
+  <div class="container contact-layout">
+    <div class="contact-cards">
+      <a class="contact-card contact-card--wa" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">
+        <span class="contact-card__icon">{{ m.icon('whatsapp') }}</span>
+        <span><strong>{{ t.contact.whatsapp_title }}</strong><small>{{ t.contact.whatsapp_desc }}</small></span>
+        {{ m.icon('arrow-up') }}
+      </a>
+      <a class="contact-card" href="tel:{{ brand.phone_tel }}">
+        <span class="contact-card__icon">{{ m.icon('phone') }}</span>
+        <span><strong>{{ t.contact.phone_title }}</strong><small dir="ltr">{{ brand.phone_display }}</small></span>
+        {{ m.icon('arrow-up') }}
+      </a>
+      <a class="contact-card" href="mailto:{{ brand.email }}">
+        <span class="contact-card__icon">{{ m.icon('mail') }}</span>
+        <span><strong>{{ t.contact.email_title }}</strong><small dir="ltr">{{ brand.email }}</small></span>
+        {{ m.icon('arrow-up') }}
+      </a>
+      <div class="contact-card">
+        <span class="contact-card__icon">{{ m.icon('clock') }}</span>
+        <span><strong>{{ t.contact.hours_title }}</strong><small>{{ t.contact.hours_desc }}</small></span>
+      </div>
+      <div class="contact-card">
+        <span class="contact-card__icon">{{ m.icon('pin') }}</span>
+        <span><strong>{{ t.contact.location_title }}</strong><small>{{ t.contact.location_desc }}</small></span>
+      </div>
+
+      <div class="contact-mini-faq">
+        <span class="eyebrow"><i></i>{{ t.contact.faq_title }}</span>
+        <a class="link-arrow" href="{{ lang_base }}faq.html">{{ t.contact.faq_cta }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+        <p>{{ t.faq.more_sub }}</p>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <div class="contact-form-card__head">
+        <span class="eyebrow"><i></i>WHATSAPP</span>
+        <h2>{{ t.contact.form_title }}</h2>
+        <p>{{ t.contact.form_sub }}</p>
+      </div>
+      <form class="contact-form" data-contact-form novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ctName">{{ t.contact.form_name }} <i>*</i></label>
+            <input id="ctName" name="name" type="text" autocomplete="name" required>
+            <span class="field-error" data-error-for="name"></span>
+          </div>
+          <div class="field">
+            <label for="ctPhone">{{ t.contact.form_phone }}</label>
+            <input id="ctPhone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel">
+          </div>
+          <div class="field field--wide">
+            <label for="ctSubject">{{ t.contact.form_subject }}</label>
+            <input id="ctSubject" name="subject" type="text" placeholder="{{ t.contact.form_subject_ph }}">
+          </div>
+          <div class="field field--wide">
+            <label for="ctMessage">{{ t.contact.form_message }} <i>*</i></label>
+            <textarea id="ctMessage" name="message" rows="5" placeholder="{{ t.contact.form_message_ph }}" required></textarea>
+            <span class="field-error" data-error-for="message"></span>
+          </div>
+        </div>
+        <div class="form-error" data-contact-error hidden>{{ m.icon('close') }}<span></span></div>
+        <button class="btn btn--whatsapp btn--lg btn--wide" type="submit">{{ m.icon('whatsapp') }}{{ t.contact.form_submit }}</button>
+        <p class="contact-form__note">{{ m.icon('lock') }}{{ t.contact.form_note }}</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink contact-cta">
+  <div class="container contact-cta__inner">
+    <div>
+      <span class="eyebrow eyebrow--light"><i></i>24/7 SUPPORT</span>
+      <h2>{{ t.faq.more }}</h2>
+      <p>{{ t.faq.more_sub }}</p>
+    </div>
+    <a class="btn btn--gold" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.faq.more_cta }}</a>
+  </div>
+</section>
+
+{% endblock %}

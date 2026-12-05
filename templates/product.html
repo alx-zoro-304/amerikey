@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+
+{% block head %}
+<script type="application/ld+json">{{ product_jsonld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+
+<section class="product-hero">
+  <div class="container">
+    <nav class="breadcrumb breadcrumb--dark" aria-label="breadcrumb">
+      <a href="{{ lang_base }}index.html">{{ t.nav_home }}</a>{{ m.icon('chevron') }}
+      <a href="{{ lang_base }}shop.html">{{ t.shop.title }}</a>{{ m.icon('chevron') }}
+      <a href="{{ lang_base }}shop.html?cat={{ cat.key }}">{{ cat.name[lang] }}</a>{{ m.icon('chevron') }}
+      <span>{{ product.name }}</span>
+    </nav>
+  </div>
+</section>
+
+<section class="section section--paper product-section" data-product="{{ product.id }}">
+  <div class="container">
+    <div class="product-layout">
+      <div class="product-media">
+        <div class="product-stage stage stage--{{ cat.stage }}">
+          {% if product.badge %}<span class="badge badge--{{ product.badge }}">{{ {'hot': t.bestseller, 'new': t.new, 'popular': t.popular, 'pro': t.pro}[product.badge] }}</span>{% endif %}
+          <span class="product-stage__chip">{{ m.icon('bolt') }}{{ t.hours_short }}</span>
+          <img src="{{ base }}assets/products/{{ product.image_file }}" alt="{{ product.name }} — {{ cat.label[lang] }}" width="1400" height="1400" fetchpriority="high">
+        </div>
+        <p class="product-media__note">{{ t.product.image_note }}</p>
+        <div class="product-assurance">
+          <div>{{ m.icon('globe') }}<span>{{ t.online }}</span></div>
+          <div>{{ m.icon('lock') }}<span>{{ t.product.ownership_note }}</span></div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <span class="product-info__cat">{{ m.icon(cat.icon) }}{{ t.product.service }} · {{ cat.label[lang] }}</span>
+        <h1 class="product-info__title">{{ copy.title }}</h1>
+        <p class="product-info__short">{{ copy.short }}</p>
+
+        <div class="product-info__price-row">
+          <span class="product-price">{{ product.price|price }}<small>{{ t.currency }}</small></span>
+          <span class="product-stock"><i></i>{{ t.product.available }}</span>
+        </div>
+        <p class="product-info__tax">{{ t.product.tax_note }}</p>
+
+        <div class="product-buy">
+          <div class="qty" data-qty>
+            <button type="button" data-qty-minus aria-label="{{ t.product.quantity }} -">{{ m.icon('minus') }}</button>
+            <input type="number" value="1" min="1" max="20" inputmode="numeric" data-qty-input aria-label="{{ t.product.quantity }}">
+            <button type="button" data-qty-plus aria-label="{{ t.product.quantity }} +">{{ m.icon('plus') }}</button>
+          </div>
+          <button class="btn btn--gold btn--lg product-add" type="button" data-product-add="{{ product.id }}">{{ m.icon('cart') }}{{ t.product.add_to_cart }}</button>
+        </div>
+        <a class="btn btn--outline btn--wide" href="{{ wa_product }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.product.order_whatsapp }}</a>
+
+        <div class="product-trust">
+          <div>{{ m.icon('clock') }}<span><strong>{{ t.hours_short }}</strong>{{ t.stats_time }}</span></div>
+          <div>{{ m.icon('shield') }}<span><strong>{{ t.guarantee_short }}</strong>{{ t.stats_guarantee }}</span></div>
+          <div>{{ m.icon('lock') }}<span><strong>0</strong>{{ 'كلمات سر' if lang == 'ar' else 'passwords' }}</span></div>
+        </div>
+
+        <div class="product-features">
+          {% for feature in copy.features %}
+          <span>{{ m.icon('check') }}{{ feature }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="product-accordions">
+          <details class="acc" open>
+            <summary><span>{{ t.product.description_title }}</span><i>{{ m.icon('plus') }}</i></summary>
+            <div class="acc__body"><p>{{ copy.description }}</p></div>
+          </details>
+          <details class="acc">
+            <summary><span>{{ t.product.requirements_title }}</span><i>{{ m.icon('plus') }}</i></summary>
+            <div class="acc__body">
+              <ul class="check-list">
+                {% for req in copy.requirements %}<li>{{ m.icon('check') }}{{ req }}</li>{% endfor %}
+              </ul>
+              <p class="acc__note">{{ m.icon('lock') }}{{ t.product.ownership_note }}</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary><span>{{ t.product.how_title }}</span><i>{{ m.icon('plus') }}</i></summary>
+            <div class="acc__body">
+              <ol class="simple-steps">
+                {% for step in t.product.how_steps %}<li><span>{{ loop.index }}</span>{{ step }}</li>{% endfor %}
+              </ol>
+            </div>
+          </details>
+          <details class="acc">
+            <summary><span>{{ t.product.guarantee_title }}</span><i>{{ m.icon('plus') }}</i></summary>
+            <div class="acc__body">
+              <p>{{ t.product.guarantee_text }}</p>
+              <a class="link-arrow" href="{{ lang_base }}refund.html">{{ t.footer_refund }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section section--paper product-related">
+  <div class="container">
+    {{ m.section_head(t.product.related_title, t.home.featured_title, '', t, lang_base, lang_base ~ 'shop.html?cat=' ~ cat.key, t.view_all) }}
+    <div class="product-grid">
+      {% for p in related %}
+      {{ m.product_card(p, category_index[p.category], t, lang, lang_base, base) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<div class="mobile-buy" data-mobile-buy>
+  <div>
+    <span>{{ t.starting_from }}</span>
+    <strong>{{ product.price|price }}<small>{{ t.currency }}</small></strong>
+  </div>
+  <button class="btn btn--gold" type="button" data-product-add="{{ product.id }}">{{ m.icon('cart') }}{{ t.product.add_to_cart }}</button>
+</div>
+
+{% endblock %}

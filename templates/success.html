@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block content %}
+
+<section class="success-section" data-success-page>
+  <div class="success-section__fx" aria-hidden="true"><span></span></div>
+  <div class="container">
+    <div class="success-card" data-success-card>
+      <span class="success-icon">{{ m.icon('check') }}</span>
+      <span class="eyebrow eyebrow--light"><i></i>ORDER RECEIVED</span>
+      <h1>{{ t.success.title }}</h1>
+      <p class="success-sub">{{ t.success.sub }}</p>
+
+      <div class="success-meta">
+        <div><span>{{ t.success.order_number }}</span><strong data-success-order>—</strong></div>
+        <div><span>{{ t.success.order_date }}</span><strong data-success-date>—</strong></div>
+        <div><span>{{ t.success.payment }}</span><strong data-success-payment>—</strong></div>
+        <div><span>{{ t.success.total }}</span><strong data-success-total>—</strong></div>
+      </div>
+
+      <div class="success-items" data-success-items></div>
+
+      <div class="success-next">
+        <h2>{{ t.success.next_title }}</h2>
+        <ol>
+          {% for step in t.success.next_steps %}
+          <li><span>{{ loop.index }}</span>{{ step }}</li>
+          {% endfor %}
+        </ol>
+      </div>
+
+      <div class="success-actions">
+        <a class="btn btn--whatsapp btn--lg" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener" data-success-wa>{{ m.icon('whatsapp') }}{{ t.success.whatsapp }}</a>
+        <a class="btn btn--ghost" href="{{ lang_base }}shop.html">{{ t.success.continue }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+      <p class="success-note">{{ m.icon('shield') }}{{ t.success.note }}</p>
+    </div>
+
+    <div class="success-missing" data-success-missing hidden>
+      <span class="success-icon success-icon--muted">{{ m.icon('cart') }}</span>
+      <h2>{{ t.success.missing }}</h2>
+      <p class="success-sub">{{ t.success.missing_sub }}</p>
+      <div class="success-actions">
+        <a class="btn btn--whatsapp" href="https://wa.me/{{ brand.whatsapp }}" target="_blank" rel="noopener">{{ m.icon('whatsapp') }}{{ t.whatsapp_us }}</a>
+        <a class="btn btn--ghost" href="{{ lang_base }}shop.html">{{ t.success.continue }}{{ m.icon('arrow', 'icon--arrow') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
