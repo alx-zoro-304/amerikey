@@ -78,7 +78,7 @@ python3 -m http.server 8000 --directory site
 
 - Independent-service positioning: **not affiliated with Apple Inc.** — disclaimer present on site.
 - Real claims preserved: 72-hour service, signal/official unlock or bypass without signal, 7-day money-back guarantee, 1–3 working days delivery, Cairo/Egypt.
-- Real contact: `+20 111 586 7153` (LTF format), WhatsApp `201115867153`, `amrikey@gmail.com`, Instagram `amrikey.icloud`, YouTube `@amrikeyiCloud`, TikTok `@amrkey1`.
+- Real contact: `01202561266` (WhatsApp `201202561266`), `amrikey@gmail.com`, Instagram `amrikey.icloud`, YouTube `@amrikeyiCloud`, TikTok `@amrkey1`.
 - Real social proof: 19,900+ followers, 110,000+ likes.
 
 ---
@@ -102,10 +102,13 @@ python3 -m http.server 8000 --directory site
 
 The output in `site/` is fully static and can be hosted anywhere (Netlify, Vercel, GitHub Pages, S3 + CloudFront, nginx, Apache…).
 
-1. Update `SITE_URL` in `build.py` (canonicals, sitemap, JSON-LD, `_redirects`).
+1. `SITE_URL` defaults to `https://alx-zoro-304.github.io/amerikey` and can be overridden for a custom domain:
+   `SITE_URL=https://example.com python3 build.py`.
 2. Update `site/_redirects` if needed (SPA-style fallback is not required for the current file-based routing).
 3. Upload contents of `site/` to the web root.
 4. Keep `sitemap.xml`, `robots.txt`, `manifest.webmanifest` at root.
+
+GitHub Pages deploys automatically from `main` through `.github/workflows/deploy.yml`, publishing `./site`.
 
 ```text
 / -> /index.html
@@ -130,8 +133,8 @@ See [QA-REPORT.md](./QA-REPORT.md).
 
 ### Delivery package
 
-- `deliverables/AMRIEKY-Redesign-Site-2026-12-05.zip` — deployable static site (`site/` contents, ~6.1 MB).
-- `deliverables/AMRIEKY-Site-Screenshots-2026-12-05.pdf` — client-delivery screenshots PDF (10 pages).
+- `deliverables/AMRIEKY-Redesign-Site-2026-12-07.zip` — deployable static site (`site/` contents, ~6.1 MB).
+- `deliverables/AMRIEKY-Site-Screenshots-2026-12-07.pdf` — client-delivery screenshots PDF (10 pages, updated 7 Dec 2026).
 
 Upload the ZIP content to any static host, e.g. Netlify/Vercel/GitHub Pages drag & drop.
 

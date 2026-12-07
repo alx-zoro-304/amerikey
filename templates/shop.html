@@ -35,10 +35,10 @@
         <label for="shopSort">{{ t.shop.sort_label }}</label>
         <div class="select-wrap select-wrap--sm">
           <select id="shopSort" class="select" data-shop-sort>
+            <option value="name">{{ t.shop.sort_name }}</option>
             <option value="featured">{{ t.shop.sort_featured }}</option>
             <option value="price-asc">{{ t.shop.sort_price_asc }}</option>
             <option value="price-desc">{{ t.shop.sort_price_desc }}</option>
-            <option value="name">{{ t.shop.sort_name }}</option>
           </select>
           {{ m.icon('chevron') }}
         </div>

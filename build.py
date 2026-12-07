@@ -26,7 +26,9 @@ from i18n import S
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
 TEMPLATES = ROOT / "templates"
-SITE_URL = "https://amrikey1.odoo.com"  # update when the new site is deployed
+SITE_URL = os.environ.get(
+    "SITE_URL", "https://alx-zoro-304.github.io/amerikey"
+).rstrip("/")
 
 AR_MONTHS = [
     "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
@@ -94,10 +96,10 @@ def build_context(lang: str) -> dict:
 
     pricing_groups = []
     for c in categories:
-        members = sorted([p for p in products if p["category"] == c["key"]], key=lambda p: p["price"])
+        members = [p for p in products if p["category"] == c["key"]]
         pricing_groups.append({"cat": c, "products": members})
 
-    featured = products[:8]
+    featured = sorted(products, key=lambda p: (p["rank"], p["price"]))[:8]
     cross_ids = ["43", "44", "22"]
     cross_sell = [product_index[i] for i in cross_ids if i in product_index]
 
@@ -401,10 +403,14 @@ def build_pages(env):
                 "features": copy_src["features"][lang],
                 "requirements": copy_src["requirements"][lang],
             }
-            related = [
-                x for x in PRODUCTS
-                if x["category"] == p["category"] and x["id"] != p["id"]
-            ][:4]
+            siblings = [x for x in PRODUCTS if x["category"] == p["category"]]
+            position = next(
+                (i for i, x in enumerate(siblings) if x["id"] == p["id"]),
+                0,
+            )
+            after = siblings[position + 1:position + 5]
+            before = siblings[max(0, position - 4):position]
+            related = (after + list(reversed(before)))[:4]
             detail_file = "40.svg" if p["image"] == "40" else p["image"] + "-detail.webp"
             price_label = f"{money(p['price'])} {'ج.م' if lang == 'ar' else 'EGP'}"
             if lang == "ar":

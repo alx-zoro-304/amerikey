@@ -7,4 +7,4 @@ Disallow: /en/cart.html
 Disallow: /en/checkout.html
 Disallow: /en/order-success.html
 
-Sitemap: https://amrikey1.odoo.com/sitemap.xml
+Sitemap: https://alx-zoro-304.github.io/amerikey/sitemap.xml

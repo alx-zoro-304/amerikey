@@ -11,7 +11,7 @@
 {% set img_file = (p.image ~ '.svg') if p.image == '40' else (p.image ~ '.webp') %}
 {% set url = lang_base ~ 'product/' ~ p.slug ~ '.html' %}
 {% set search_blob = (p.name ~ ' ' ~ cat.name.ar ~ ' ' ~ cat.name.en ~ ' ' ~ cat.label.ar ~ ' ' ~ cat.label.en ~ ' ' ~ p.slug ~ ' ' ~ p.id)|lower %}
-<article class="p-card" data-product-card data-id="{{ p.id }}" data-category="{{ p.category }}" data-price="{{ p.price }}" data-rank="{{ p.rank }}" data-name="{{ p.name|lower }}" data-search="{{ search_blob }}">
+<article class="p-card" data-product-card data-id="{{ p.id }}" data-category="{{ p.category }}" data-price="{{ p.price }}" data-rank="{{ p.rank }}" data-order="{{ p.order }}" data-name="{{ p.name|lower }}" data-search="{{ search_blob }}">
   <div class="p-card__visual">
     <a class="p-card__media stage stage--{{ cat.stage }}" href="{{ url }}" aria-label="{{ p.name }}">
       {% if p.badge %}<span class="p-card__badge badge badge--{{ p.badge }}">{{ badge_labels[p.badge] }}</span>{% endif %}

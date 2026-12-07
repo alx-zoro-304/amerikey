@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """Content and catalogue for the AMRIEKY website rebuild."""
 
+import re
+
 BRAND = {
     "name": "AMRIEKY",
     "tagline": "ICLOUD OFF",
-    "phone_display": "+20 111 586 7153",
-    "phone_tel": "+201115867153",
-    "whatsapp": "201115867153",
+    "phone_display": "01202561266",
+    "phone_tel": "+201202561266",
+    "whatsapp": "201202561266",
     "email": "amrikey@gmail.com",
     "instagram": "https://www.instagram.com/amrikey.icloud/",
     "youtube": "https://www.youtube.com/@amrikeyiCloud",
@@ -175,8 +177,60 @@ for pid, slug, cat, name, price, img in _RAW:
         "url": f"product/{slug}.html",
     })
 
-# Sort default catalogue by merchandising rank, then price.
-PRODUCTS.sort(key=lambda p: (p["rank"], p["price"]))
+# Natural catalogue order: devices by model generation, then name.
+# Keeps iPhone generations chronological (4, 5s, 6, …, X, XS, XR, 11 … 17)
+# and puts each Pro / Pro Max / mini / e / Air variant next to its base model.
+_CATEGORY_ORDER = {c["key"]: i for i, c in enumerate(CATEGORIES)}
+
+
+def _device_sort_key(product):
+    cat = product["category"]
+    name = product["name"]
+    cat_rank = _CATEGORY_ORDER.get(cat, 99)
+    lower = name.lower()
+
+    if cat == "iphone":
+        if name == "iPhone X":
+            return (cat_rank, 9, 0, name)
+        if name.startswith("iPhone XS"):
+            return (cat_rank, 10, 0, name)
+        if name.startswith("iPhone XR"):
+            return (cat_rank, 11, 0, name)
+        match = re.match(r"iPhone\s+(\d+)([a-zA-Z]*)", name)
+        if match:
+            generation = int(match.group(1))
+            # X, XS and XR occupy the 9–11 slots above.
+            family = generation + 1 if generation >= 11 else generation
+            if " pro" in lower:
+                variant = 2
+            elif lower.endswith("e") or " air" in lower:
+                variant = 1
+            else:
+                variant = 0
+            return (cat_rank, family, variant, name)
+
+    if cat == "ipad":
+        match = re.match(r"iPad\s+(\d+)", name)
+        if match:
+            return (cat_rank, int(match.group(1)), 0, name)
+        if "11th" in lower:
+            return (cat_rank, 11, 0, name)
+        if "pro" in lower:
+            return (cat_rank, 99, 0, name)
+
+    if cat == "watch":
+        match = re.search(r"Series\s+(\d+)", name)
+        if match:
+            return (cat_rank, int(match.group(1)), 0, name)
+        if "ultra" in lower:
+            return (cat_rank, 99, 0, name)
+
+    return (cat_rank, 0, 0, lower)
+
+
+PRODUCTS.sort(key=_device_sort_key)
+for _order, _product in enumerate(PRODUCTS, start=1):
+    _product["order"] = _order
 
 PRODUCT_INDEX = {p["id"]: p for p in PRODUCTS}
 CATEGORY_INDEX = {c["key"]: c for c in CATEGORIES}
@@ -566,8 +620,8 @@ POLICIES = {
             {
                 "h": {"ar": "حقوقك", "en": "Your rights"},
                 "p": {
-                    "ar": "تقدر تطلب الوصول لبياناتك أو تصحيحها أو حذفها، مع مراعاة التزاماتنا القانونية والضمان. للتواصل: amrikey@gmail.com أو واتساب +20 111 586 7153.",
-                    "en": "You can request access, correction, or deletion of your data, subject to our legal and warranty obligations. Contact: amrikey@gmail.com or WhatsApp +20 111 586 7153.",
+                    "ar": "تقدر تطلب الوصول لبياناتك أو تصحيحها أو حذفها، مع مراعاة التزاماتنا القانونية والضمان. للتواصل: amrikey@gmail.com أو واتساب 01202561266.",
+                    "en": "You can request access, correction, or deletion of your data, subject to our legal and warranty obligations. Contact: amrikey@gmail.com or WhatsApp 01202561266.",
                 },
             },
         ],
@@ -691,8 +745,8 @@ POLICIES = {
             {
                 "h": {"ar": "التواصل", "en": "Contact"},
                 "p": {
-                    "ar": "لأي استفسار عن الاسترداد: amrikey@gmail.com أو واتساب +20 111 586 7153. بنرد 24/7.",
-                    "en": "For refund questions: amrikey@gmail.com or WhatsApp +20 111 586 7153. We reply 24/7.",
+                    "ar": "لأي استفسار عن الاسترداد: amrikey@gmail.com أو واتساب 01202561266. بنرد 24/7.",
+                    "en": "For refund questions: amrikey@gmail.com or WhatsApp 01202561266. We reply 24/7.",
                 },
             },
         ],

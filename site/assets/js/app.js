@@ -395,7 +395,7 @@
     var params = new URLSearchParams(window.location.search);
     var activeCat = params.get("cat") || "all";
     var query = params.get("q") || "";
-    var sort = "featured";
+    var sort = "name";
 
     if (searchInp && query) searchInp.value = query;
     if (searchInp) searchInp.addEventListener("input", function () {
@@ -430,7 +430,7 @@
       query = "";
       if (searchInp) searchInp.value = "";
       if (searchWrap) searchWrap.classList.remove("has-value");
-      if (sortSel) { sortSel.value = "featured"; sort = "featured"; }
+      if (sortSel) { sortSel.value = "name"; sort = "name"; }
       setChips();
       apply();
     };
@@ -443,7 +443,7 @@
       cards.sort(function (a, b) {
         if (sort === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
         if (sort === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
-        if (sort === "name") return a.dataset.name.localeCompare(b.dataset.name, "ar");
+        if (sort === "name") return (Number(a.dataset.order) || 0) - (Number(b.dataset.order) || 0);
         return (Number(a.dataset.rank) || 50) - (Number(b.dataset.rank) || 50) || Number(a.dataset.price) - Number(b.dataset.price);
       });
       cards.forEach(function (card) { shopGrid.appendChild(card); });
