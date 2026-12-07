@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /order-success.html
+Disallow: /en/cart.html
+Disallow: /en/checkout.html
+Disallow: /en/order-success.html
+
+Sitemap: https://alx-zoro-304.github.io/amerikey/sitemap.xml
