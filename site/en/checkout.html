@@ -191,6 +191,39 @@
           </div>
           <span class="field-error" data-error-for="payment"></span>
 
+          <div class="pay-details" data-pay-details hidden>
+            <h3 class="pay-details__title">Transfer details</h3>
+            <p class="pay-details__hint">Send your payment to:</p>
+            <div class="pay-details__block" data-pay-for="instapay" hidden>
+              <div class="pay-details__row">
+                <div><span class="pay-details__label">InstaPay number/account</span><strong class="pay-details__value" dir="ltr">Add your InstaPay details here</strong></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="Add your InstaPay details here">Copy</button>
+              </div>
+            </div>
+            <div class="pay-details__block" data-pay-for="vodafone" hidden>
+              <div class="pay-details__row">
+                <div><span class="pay-details__label">Vodafone Cash number</span><strong class="pay-details__value" dir="ltr">01xxxxxxxxx</strong></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="01xxxxxxxxx">Copy</button>
+              </div>
+            </div>
+            <div class="pay-details__block" data-pay-for="bank" hidden>
+              <div class="pay-details__row pay-details__row--stack">
+                <div><span class="pay-details__label">Bank transfer details</span><pre class="pay-details__value pay-details__pre">Bank: —
+Account name: —
+Account/IBAN: —</pre></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="Bank: —
+Account name: —
+Account/IBAN: —">Copy</button>
+              </div>
+            </div>
+            <div class="field field--wide pay-details__receipt">
+              <label for="coReceipt">Transfer receipt screenshot (optional)</label>
+              <input id="coReceipt" name="receipt" type="file" accept="image/*">
+              <span class="field-hint">Upload a screenshot of your receipt to attach it in the WhatsApp message.</span>
+            </div>
+            <p class="pay-details__after">After payment, tap &#34;Paid&#34; to open WhatsApp with a ready message — attach the receipt there.</p>
+          </div>
+
           <div class="check-field">
             <input type="checkbox" id="coOwnership" name="ownership" required>
             <label for="coOwnership">I confirm that I own this device, can provide proof of ownership, and it is not stolen.</label>
@@ -204,7 +237,7 @@
           <span class="field-error" data-error-for="terms"></span>
         </section>
 
-        <button class="btn btn--gold btn--lg btn--wide checkout-submit" type="submit"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>Confirm order<svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+        <button class="btn btn--gold btn--lg btn--wide checkout-submit" type="submit"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>I’ve paid<svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
         <p class="checkout-form__note"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg>Payment details and confirmation are sent on WhatsApp after you place the order. There is no online payment on this site.</p>
       </form>
 

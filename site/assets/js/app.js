@@ -548,6 +548,35 @@
   }
   renderCheckout();
 
+  // Checkout payment details toggle
+  (function(){
+    var payDetails = $("[data-pay-details]");
+    if (!payDetails) return;
+    var payBlocks = $$("[data-pay-for]", payDetails);
+    $$('input[name="payment"]').forEach(function(r){
+      r.addEventListener('change', function(){
+        if (!r.checked) return;
+        payDetails.hidden = false;
+        payBlocks.forEach(function(b){ b.hidden = b.getAttribute('data-pay-for') !== r.value; });
+      });
+    });
+    $$('[data-copy-text]').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        var txt = btn.getAttribute('data-copy-text') || '';
+        try{
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(txt);
+          } else {
+            var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          }
+          toast(CFG.lang === 'ar' ? 'تم النسخ' : 'Copied', false);
+        } catch(e){
+          toast(CFG.lang === 'ar' ? 'تعذر النسخ' : 'Copy failed', false);
+        }
+      });
+    });
+  })();
+
   function setFieldError(form, name, msg) {
     var err = $('[data-error-for="' + name + '"]', form);
     if (err) err.textContent = msg || "";
@@ -713,13 +742,13 @@
         var lines = [];
         if (CFG.lang === "ar") {
           lines.push("مرحبًا AMRIEKY،");
-          lines.push("عندي طلب جديد:");
+          lines.push("تم الدفع ✅ (أرفق صورة إيصال التحويل مع هذه الرسالة).");
           lines.push("رقم الطلب: " + order.id);
           lines.push("الاسم: " + (order.customer && order.customer.name || ""));
           lines.push("الخدمات:");
         } else {
           lines.push("Hi AMRIEKY,");
-          lines.push("I have a new order:");
+          lines.push("I've paid ✅ (please attach the transfer receipt screenshot to this message).");
           lines.push("Order number: " + order.id);
           lines.push("Name: " + (order.customer && order.customer.name || ""));
           lines.push("Services:");

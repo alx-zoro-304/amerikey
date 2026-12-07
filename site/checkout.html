@@ -191,6 +191,39 @@
           </div>
           <span class="field-error" data-error-for="payment"></span>
 
+          <div class="pay-details" data-pay-details hidden>
+            <h3 class="pay-details__title">بيانات التحويل</h3>
+            <p class="pay-details__hint">حوّل على البيانات دي:</p>
+            <div class="pay-details__block" data-pay-for="instapay" hidden>
+              <div class="pay-details__row">
+                <div><span class="pay-details__label">رقم/حساب إنستاباي</span><strong class="pay-details__value" dir="ltr">ضع رقم إنستاباي هنا</strong></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="ضع رقم إنستاباي هنا">نسخ</button>
+              </div>
+            </div>
+            <div class="pay-details__block" data-pay-for="vodafone" hidden>
+              <div class="pay-details__row">
+                <div><span class="pay-details__label">رقم فودافون كاش</span><strong class="pay-details__value" dir="ltr">01xxxxxxxxx</strong></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="01xxxxxxxxx">نسخ</button>
+              </div>
+            </div>
+            <div class="pay-details__block" data-pay-for="bank" hidden>
+              <div class="pay-details__row pay-details__row--stack">
+                <div><span class="pay-details__label">بيانات التحويل البنكي</span><pre class="pay-details__value pay-details__pre">اسم البنك: —
+اسم المستفيد: —
+رقم الحساب/IBAN: —</pre></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="اسم البنك: —
+اسم المستفيد: —
+رقم الحساب/IBAN: —">نسخ</button>
+              </div>
+            </div>
+            <div class="field field--wide pay-details__receipt">
+              <label for="coReceipt">صورة إيصال التحويل (اختياري)</label>
+              <input id="coReceipt" name="receipt" type="file" accept="image/*">
+              <span class="field-hint">ارفَع صورة الإيصال عشان تبعتها مع الرسالة على واتساب.</span>
+            </div>
+            <p class="pay-details__after">بعد التحويل اضغط &#34;تم الدفع&#34; وهنفتح واتساب برسالة جاهزة — أرفق صورة الإيصال هناك.</p>
+          </div>
+
           <div class="check-field">
             <input type="checkbox" id="coOwnership" name="ownership" required>
             <label for="coOwnership">أؤكد أنني مالك الجهاز وأمتلك إثبات ملكية، وأن الجهاز غير مسروق.</label>
@@ -204,7 +237,7 @@
           <span class="field-error" data-error-for="terms"></span>
         </section>
 
-        <button class="btn btn--gold btn--lg btn--wide checkout-submit" type="submit"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>تأكيد الطلب<svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+        <button class="btn btn--gold btn--lg btn--wide checkout-submit" type="submit"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>تم الدفع<svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
         <p class="checkout-form__note"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg>هيتم إرسال بيانات الدفع والتأكيد عبر واتساب بعد تسجيل الطلب. مفيش دفع أونلاين على الموقع.</p>
       </form>
 

@@ -86,6 +86,35 @@
           </div>
           <span class="field-error" data-error-for="payment"></span>
 
+          <div class="pay-details" data-pay-details hidden>
+            <h3 class="pay-details__title">{{ t.checkout.pay_details_title }}</h3>
+            <p class="pay-details__hint">{{ t.checkout.pay_send_to }}</p>
+            <div class="pay-details__block" data-pay-for="instapay" hidden>
+              <div class="pay-details__row">
+                <div><span class="pay-details__label">{{ t.checkout.pay_insta_label }}</span><strong class="pay-details__value" dir="ltr">{{ t.checkout.pay_insta_value }}</strong></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="{{ t.checkout.pay_insta_value }}">{{ t.checkout.pay_copy }}</button>
+              </div>
+            </div>
+            <div class="pay-details__block" data-pay-for="vodafone" hidden>
+              <div class="pay-details__row">
+                <div><span class="pay-details__label">{{ t.checkout.pay_vodafone_label }}</span><strong class="pay-details__value" dir="ltr">{{ t.checkout.pay_vodafone_value }}</strong></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="{{ t.checkout.pay_vodafone_value }}">{{ t.checkout.pay_copy }}</button>
+              </div>
+            </div>
+            <div class="pay-details__block" data-pay-for="bank" hidden>
+              <div class="pay-details__row pay-details__row--stack">
+                <div><span class="pay-details__label">{{ t.checkout.pay_bank_label }}</span><pre class="pay-details__value pay-details__pre">{{ t.checkout.pay_bank_value }}</pre></div>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-text="{{ t.checkout.pay_bank_value }}">{{ t.checkout.pay_copy }}</button>
+              </div>
+            </div>
+            <div class="field field--wide pay-details__receipt">
+              <label for="coReceipt">{{ t.checkout.pay_receipt_label }}</label>
+              <input id="coReceipt" name="receipt" type="file" accept="image/*">
+              <span class="field-hint">{{ t.checkout.pay_receipt_hint }}</span>
+            </div>
+            <p class="pay-details__after">{{ t.checkout.pay_after_note }}</p>
+          </div>
+
           <div class="check-field">
             <input type="checkbox" id="coOwnership" name="ownership" required>
             <label for="coOwnership">{{ t.checkout.ownership }}</label>

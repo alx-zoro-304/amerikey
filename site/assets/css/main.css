@@ -2364,6 +2364,19 @@ html[dir="ltr"] .cart-continue .icon { transform: none; }
 .check-field label { color: var(--text-dark-muted); font-size: 0.76rem; line-height: 1.6; }
 .check-field label a { color: var(--gold-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .checkout-submit { margin-block-start: 2px; }
+.pay-details { margin-top: 16px; padding: 16px; border: 1px solid var(--line-dark); border-radius: var(--radius-xs); background: #fffdf8; }
+.pay-details[hidden] { display: none; }
+.pay-details__title { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 6px; }
+.pay-details__hint { color: var(--text-dark-muted); font-size: 0.78rem; margin-bottom: 12px; }
+.pay-details__block { margin-bottom: 12px; }
+.pay-details__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--line-dark); border-radius: 8px; background: #fff; }
+.pay-details__row--stack { flex-direction: column; align-items: stretch; }
+.pay-details__label { display: block; color: var(--text-dark-muted); font-size: 0.7rem; margin-bottom: 4px; }
+.pay-details__value { font-size: 0.9rem; color: var(--text-dark); }
+.pay-details__pre { white-space: pre-wrap; font-family: inherit; font-size: 0.85rem; margin: 0; line-height: 1.7; }
+.pay-details__receipt { margin-top: 14px; }
+.pay-details__after { color: var(--text-dark-muted); font-size: 0.75rem; line-height: 1.6; margin-top: 12px; }
+.btn--sm { padding: 8px 12px; font-size: 0.78rem; }
 .checkout-form__note { display: flex; align-items: flex-start; gap: 7px; color: var(--text-dark-muted); font-size: 0.7rem; line-height: 1.6; text-align: center; justify-content: center; }
 .checkout-form__note .icon { width: 14px; height: 14px; margin-block-start: 2px; flex: 0 0 auto; }
 .checkout-summary {
