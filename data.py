@@ -85,9 +85,9 @@ CATEGORIES = [
 _RAW = [
     # id, slug, category, display name (ar/en share model names), price, source image
     ("30", "iphone-5s-se-icloud-unlock", "iphone", "iPhone 5s / 5 / SE", 130, "30"),
-    ("29", "iphone-4-icloud-unlock", "iphone", "iPhone 4", 200, "29"),
     ("2", "iphone-6-6s-plus-icloud-unlock", "iphone", "iPhone 6 / 6s Plus", 250, "2"),
     ("3", "iphone-7-7-plus-icloud-unlock", "iphone", "iPhone 7 / 7 Plus", 375, "3"),
+    ("4", "iphone-8-8-plus-icloud-unlock", "iphone", "iPhone 8 / 8 Plus", 450, "4"),
     ("4", "iphone-8-8-plus-icloud-unlock", "iphone", "iPhone 8 / 8 Plus", 450, "4"),
     ("5", "iphone-x-icloud-unlock", "iphone", "iPhone X", 550, "5"),
     ("6", "iphone-xs-xs-max-icloud-unlock", "iphone", "iPhone XS / XS Max", 950, "6"),
@@ -138,7 +138,7 @@ BADGES = {
 
 LEGACY = {
     "30": "iphone-5s-5-se-30", "31": "icloud-ipad-1-2-3-gen-31",
-    "29": "icloud-iphone-4-4-29", "2": "icloud-off-iphone-6-6s-plus-2",
+    "2": "icloud-off-iphone-6-6s-plus-2",
     "3": "icloud-off-iphone-7-7-plus-3", "4": "icloud-off-iphone-8-8-plus-4",
     "40": "hfz-activator-a12-iphone-ipad-40", "32": "icloud-ipad-4-5-6-32",
     "38": "iremoval-pro-bypass-windows-mac-38", "39": "iezpro-open-menu-off-39",
